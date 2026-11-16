@@ -1,11 +1,10 @@
 package cm.billetterie.repository;
 
-import cm.billetterie.entity.*;
+import cm.billetterie.entity.Paiement;
+import cm.billetterie.entity.enums.StatutPaiement;
 import java.util.Optional;
-import org.springframework.data.jpa.repository.*;
-import org.springframework.data.repository.query.Param;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PaiementRepository extends JpaRepository<Paiement, Long> {
-    // TODO : requêtes spécifiques à Paiement
+    Optional<Paiement> findFirstByReservationIdAndStatutOrderByIdDesc(Long reservationId, StatutPaiement statut);
 }

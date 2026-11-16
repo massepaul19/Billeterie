@@ -1,11 +1,11 @@
 package cm.billetterie.repository;
 
-import cm.billetterie.entity.*;
+import cm.billetterie.entity.Agence;
+import java.util.List;
 import java.util.Optional;
-import org.springframework.data.jpa.repository.*;
-import org.springframework.data.repository.query.Param;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface AgenceRepository extends JpaRepository<Agence, Long> {
-    // TODO : requêtes spécifiques à Agence
+    List<Agence> findByActifTrueOrderByNomAsc();
+    Optional<Agence> findByIdAndActifTrue(Long id);
 }

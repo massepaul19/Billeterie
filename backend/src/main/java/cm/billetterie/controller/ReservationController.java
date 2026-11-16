@@ -1,14 +1,15 @@
 package cm.billetterie.controller;
 
+import cm.billetterie.dto.ReservationDto;
+import cm.billetterie.dto.ReservationRequete;
 import cm.billetterie.service.ReservationService;
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 /**
  * Contrôleur Reservation - propriétaire : Back B (Patricia) - Sprint 2 - contrat : docs/API.md
- *
- * Routes à implémenter :
- * - POST /api/reservations
- * - GET /api/reservations/{id}
  */
 @RestController
 @RequestMapping("/api/reservations")
@@ -20,5 +21,23 @@ public class ReservationController {
         this.service = service;
     }
 
-    // TODO : coder les routes ci-dessus (DTO dans cm.billetterie.dto) et leurs tests
+    @PostMapping
+    public ResponseEntity<ReservationDto> creer(@RequestBody ReservationRequete corps,
+                                                HttpServletRequest requete) {
+        ReservationDto reservation = service.creer(corps, ipClient(requete));
+        return ResponseEntity.status(HttpStatus.CREATED).body(reservation);
+    }
+
+    @GetMapping("/{id}")
+    public ReservationDto consulter(@PathVariable Long id) {
+        return service.consulter(id);
+    }
+
+    private String ipClient(HttpServletRequest requete) {
+        String transmise = requete.getHeader("X-Forwarded-For");
+        if (transmise != null && !transmise.isBlank()) {
+            return transmise.split(",")[0].trim();
+        }
+        return requete.getRemoteAddr();
+    }
 }
