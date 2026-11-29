@@ -225,8 +225,8 @@ public class VoyagePublicService {
 
     private Candidat versCandidat(Object[] l) {
         VoyageResumeDto dto = new VoyageResumeDto(
-                entier(l[0]),
-                new VoyageResumeDto.Agence(entier(l[3]), texte(l[4]), urlFichierService.complet(texte(l[5])), texte(l[6])),
+                identifiant(l[0]),
+                new VoyageResumeDto.Agence(identifiant(l[3]), texte(l[4]), urlFichierService.complet(texte(l[5])), texte(l[6])),
                 new VoyageResumeDto.Lieu(texte(l[7]), texte(l[8]), texte(l[9])),
                 new VoyageResumeDto.Lieu(texte(l[12]), texte(l[13]), texte(l[14])),
                 date(l[1]),
@@ -416,6 +416,20 @@ public class VoyagePublicService {
         }
         try {
             return Integer.valueOf(valeur.toString());
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private Long identifiant(Object valeur) {
+        if (valeur == null) {
+            return null;
+        }
+        if (valeur instanceof Number nombre) {
+            return nombre.longValue();
+        }
+        try {
+            return Long.valueOf(valeur.toString());
         } catch (NumberFormatException e) {
             return null;
         }
